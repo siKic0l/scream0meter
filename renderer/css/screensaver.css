@@ -1,0 +1,78 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   screensaver.css — ADU SUARA Screensaver Overlay
+═══════════════════════════════════════════════════════════════════════════ */
+
+#screensaver-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  pointer-events: none;
+}
+
+#screensaver-screen.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Jika ada gambar: tampilkan full/cover */
+#screensaver-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Default fallback: teks judul saat belum ada gambar */
+#screensaver-default {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  text-align: center;
+  animation: ssPulse 3s ease-in-out infinite;
+}
+
+@keyframes ssPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.02); }
+}
+
+.ss-title {
+  font-size: 120px;
+  font-weight: 900;
+  color: #ff7700;
+  letter-spacing: 14px;
+  text-shadow:
+    0 0 30px rgba(255, 119, 0, 0.6),
+    0 0 80px rgba(255, 119, 0, 0.3);
+}
+
+.ss-sub {
+  font-size: 40px;
+  color: #888;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+
+.ss-hint {
+  font-size: 34px;
+  color: #555;
+  letter-spacing: 2px;
+  margin-top: 40px;
+  animation: blink 1.5s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}

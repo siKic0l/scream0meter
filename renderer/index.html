@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080">
+  <title>Scream-o-Meter</title>
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/screensaver.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       LAYAR UTAMA GAME
+  ═══════════════════════════════════════ -->
+  <div id="game-screen">
+
+    <!-- Header / Judul -->
+    <header id="header">
+      <h1 id="game-title">ADU SUARA</h1>
+      <p id="game-subtitle">Scream-o-Meter</p>
+    </header>
+
+    <!-- Persentase Besar -->
+    <div id="volume-display">
+      <span id="volume-percent">0%</span>
+    </div>
+
+    <!-- Area Bar Meter -->
+    <div id="meter-area">
+
+      <!-- Kiri: Label "VOLUME" vertikal -->
+      <div id="meter-left">
+        <span class="meter-side-label">V O L U M E</span>
+      </div>
+
+      <!-- Bar utama -->
+      <div id="meter-center">
+        <div id="volume-bar">
+          <!-- Peak marker: garis putih yang "mengapung" di posisi tertinggi -->
+          <div id="peak-marker"></div>
+
+          <!-- Garis voice gate (batas minimum suara dianggap aktif) -->
+          <div id="voice-gate-line"></div>
+        </div>
+      </div>
+
+      <!-- Kanan: Level markers -->
+      <div id="level-markers"></div>
+
+    </div><!-- /meter-area -->
+
+    <!-- Status & Countdown -->
+    <div id="status-area">
+      <div id="countdown" style="display:none">3</div>
+      <p id="status-text">Tekan SPASI untuk mulai</p>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <p id="instruction">[ SPASI ] Mulai &nbsp;|&nbsp; Teriak keras! &nbsp;|&nbsp; Diam sejenak → selesai</p>
+    </footer>
+
+  </div><!-- /game-screen -->
+
+
+  <!-- ═══════════════════════════════════════
+       SCREENSAVER OVERLAY
+  ═══════════════════════════════════════ -->
+  <div id="screensaver-screen" style="display:none">
+    <img id="screensaver-img" alt="Screensaver" style="display:none">
+    <div id="screensaver-default">
+      <h1 class="ss-title">ADU SUARA</h1>
+      <p class="ss-sub">Scream-o-Meter</p>
+      <p class="ss-hint">Tekan SPASI untuk mulai</p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       POPUP HADIAH OVERLAY
+  ═══════════════════════════════════════ -->
+  <div id="popup-overlay" style="display:none">
+    <div id="popup-card">
+
+      <h2 id="popup-title">🎉 SELAMAT! 🎉</h2>
+
+      <img id="popup-prize-image" alt="Hadiah" style="display:none">
+
+      <div id="popup-info">
+        <h3 id="popup-level-name">Level 3</h3>
+        <p  id="popup-prize-name">Nama Hadiah</p>
+        <p  id="popup-peak">Puncak teriakan: 75%</p>
+        <p  id="popup-note"></p>
+      </div>
+
+      <button id="popup-close-btn">Tutup &nbsp; [ SPASI ]</button>
+
+    </div>
+  </div>
+
+
+  <!-- Scripts (urut: storage → screensaver → game) -->
+  <script src="js/storage.js"></script>
+  <script src="js/screensaver.js"></script>
+  <script src="js/game.js"></script>
+
+</body>
+</html>

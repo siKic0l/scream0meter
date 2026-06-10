@@ -1,0 +1,454 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   game.css — ADU SUARA
+   Target: 1080 × 1920 px (portrait / vertikal)
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bar-w:         140px;   /* lebar bar utama */
+  --bar-h:         1000px;  /* tinggi bar utama */
+  --accent:        #ff7700;
+  --accent-glow:   rgba(255, 119, 0, 0.5);
+  --text:          #ffffff;
+  --text-dim:      #888;
+  --bar-bg:        #1a1a1a;
+  --bar-border:    #333;
+}
+
+body {
+  width: 1080px;
+  height: 1920px;
+  background-color: #000;
+  color: var(--text);
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ─── Game Screen ───────────────────────────────────────────────────────────── */
+#game-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ─── Header ────────────────────────────────────────────────────────────────── */
+#header {
+  width: 100%;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+#game-title {
+  font-size: 100px;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: 14px;
+  text-shadow:
+    0 0 20px var(--accent-glow),
+    0 0 60px var(--accent-glow);
+  cursor: default;
+}
+
+#game-subtitle {
+  font-size: 32px;
+  color: var(--text-dim);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ─── Volume Percentage Display ─────────────────────────────────────────────── */
+#volume-display {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#volume-percent {
+  font-size: 128px;
+  font-weight: 900;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 30px rgba(255,255,255,0.3);
+  min-width: 360px;
+  text-align: center;
+  transition: color 0.1s;
+}
+
+/* ─── Meter Area ────────────────────────────────────────────────────────────── */
+#meter-area {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+/* Label kiri vertikal */
+#meter-left {
+  width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.meter-side-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 22px;
+  letter-spacing: 6px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* Center: bar */
+#meter-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Bar Utama ─────────────────────────────────────────────────────────────── */
+#volume-bar {
+  width: var(--bar-w);
+  height: var(--bar-h);
+  background: linear-gradient(
+    to top,
+    #00e64d  0%,
+    #66ff00  25%,
+    #ffee00  50%,
+    #ff8800  75%,
+    #ff1100  100%
+  );
+  border-radius: 16px;
+  position: relative;
+  border: 3px solid var(--bar-border);
+  box-shadow:
+    inset 0 0 20px rgba(0,0,0,0.6),
+    0 0 30px rgba(0,0,0,0.8);
+
+  /* --fill-pct diset oleh JS → pseudo-element overlay dari atas */
+  --fill-pct: 0%;
+}
+
+/* Overlay dari atas yang "menyembunyikan" bagian yang belum tercapai */
+#volume-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* tinggi overlay = sisa dari bawah yang belum terisi */
+  height: calc(100% - var(--fill-pct));
+  background: var(--bar-bg);
+  border-radius: 13px 13px 0 0;
+  transition: height 0.05s ease-out;
+}
+
+/* Glow di tepi fill saat aktif */
+#volume-bar::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -6px;
+  right: -6px;
+  height: var(--fill-pct);
+  border-radius: 0 0 18px 18px;
+  background: transparent;
+  box-shadow: 0 0 20px 4px rgba(255,120,0,0.4);
+  pointer-events: none;
+  transition: height 0.05s ease-out;
+  z-index: 2;
+}
+
+/* ─── Peak Marker ───────────────────────────────────────────────────────────── */
+#peak-marker {
+  display: none;
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  height: 5px;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow:
+    0 0 10px 3px rgba(255,255,255,0.8),
+    0 0 25px 6px rgba(255,255,255,0.4);
+  z-index: 10;
+  transition: bottom 0.05s ease-out;
+}
+
+/* Segitiga kecil di peak marker kanan */
+#peak-marker::after {
+  content: '';
+  position: absolute;
+  right: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left: 10px solid #fff;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+}
+
+/* ─── Voice Gate Line ───────────────────────────────────────────────────────── */
+#voice-gate-line {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 1px;
+  z-index: 9;
+  pointer-events: none;
+  /* bottom di-set oleh JS */
+}
+
+/* ─── Level Markers ─────────────────────────────────────────────────────────── */
+#level-markers {
+  position: relative;
+  width: 320px;
+  height: var(--bar-h);
+  margin-left: 0;
+}
+
+.level-marker {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  transform: translateY(50%);
+}
+
+.marker-line {
+  width: 28px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.marker-label {
+  display: flex;
+  flex-direction: column;
+  margin-left: 14px;
+  gap: 2px;
+}
+
+.marker-name {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+.marker-pct {
+  font-size: 20px;
+  color: var(--text-dim);
+  line-height: 1;
+}
+
+.marker-stock {
+  font-size: 17px;
+  color: #55cc77;
+  line-height: 1;
+}
+
+.marker-stock.empty {
+  color: #cc3333;
+}
+
+/* Level marker STOK HABIS */
+.level-marker.depleted .marker-line {
+  background: rgba(60, 60, 60, 0.7);
+}
+
+.level-marker.depleted .marker-name {
+  color: #444;
+  text-decoration: line-through;
+}
+
+.level-marker.depleted .marker-pct {
+  color: #333;
+}
+
+/* ─── Status & Countdown ────────────────────────────────────────────────────── */
+#status-area {
+  height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+#countdown {
+  font-size: 220px;
+  font-weight: 900;
+  color: var(--accent);
+  text-shadow:
+    0 0 30px var(--accent-glow),
+    0 0 80px var(--accent-glow);
+  line-height: 1;
+}
+
+/* Animasi pulse saat countdown */
+#countdown.pulse {
+  animation: countPulse 0.25s ease-out;
+}
+
+@keyframes countPulse {
+  0%   { transform: scale(1.4); opacity: 0.6; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+#status-text {
+  font-size: 50px;
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* ─── Footer ────────────────────────────────────────────────────────────────── */
+#footer {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#instruction {
+  font-size: 26px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+/* ─── Popup Overlay ─────────────────────────────────────────────────────────── */
+#popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+#popup-card {
+  width: 860px;
+  background: linear-gradient(150deg, #0e0e1e 0%, #1a1a30 100%);
+  border-radius: 40px;
+  padding: 70px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  border: 3px solid var(--accent);
+  box-shadow:
+    0 0 60px var(--accent-glow),
+    0 0 120px rgba(255, 119, 0, 0.2);
+}
+
+#popup-card.animate-in {
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* Popup varian: no-stock */
+.popup-overlay.no-stock #popup-card {
+  border-color: #666;
+  box-shadow: 0 0 40px rgba(100,100,100,0.3);
+}
+
+/* Popup varian: no-prize */
+.popup-overlay.no-prize #popup-card {
+  border-color: #336699;
+  box-shadow: 0 0 40px rgba(51,102,153,0.3);
+}
+
+#popup-title {
+  font-size: 80px;
+  text-align: center;
+  line-height: 1;
+}
+
+#popup-prize-image {
+  width: 380px;
+  height: 380px;
+  object-fit: contain;
+  border-radius: 24px;
+  border: 3px solid rgba(255,255,255,0.1);
+}
+
+#popup-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+#popup-level-name {
+  font-size: 60px;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+#popup-prize-name {
+  font-size: 44px;
+  color: #fff;
+  font-weight: 600;
+}
+
+#popup-peak {
+  font-size: 30px;
+  color: var(--text-dim);
+}
+
+#popup-note {
+  font-size: 28px;
+  color: #ff9944;
+  min-height: 36px;
+}
+
+#popup-close-btn {
+  margin-top: 10px;
+  padding: 22px 70px;
+  font-size: 36px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+#popup-close-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px var(--accent-glow);
+}
+
+#popup-close-btn:active {
+  transform: scale(0.97);
+}

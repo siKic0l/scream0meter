@@ -1,0 +1,12 @@
+{
+  "name": "adu-suara",
+  "version": "1.0.0",
+  "description": "Scream-o-Meter Game - ADU SUARA",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}
